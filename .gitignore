@@ -1,0 +1,6 @@
+node_modules/
+.env
+photos/
+.DS_Store
+test-files/big.jpg
+EOF
