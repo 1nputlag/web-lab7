@@ -1,0 +1,5 @@
+{
+  "watch": ["main.js", "src", "public", "openapi.yaml"],
+  "ext": "js,json,yaml,html",
+  "legacyWatch": true
+}

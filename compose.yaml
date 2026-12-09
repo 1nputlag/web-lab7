@@ -1,0 +1,42 @@
+services:
+  server:
+    build: .
+    env_file: ./.env
+    # ${...} Compose підставляє з файлу .env. nodemon перезапускає сервер при зміні файлів,
+    # --inspect вмикає відлагоджувач на 0.0.0.0:9229 (щоб до нього можна було дістатися з-поза контейнера).
+    command: npx nodemon --inspect=0.0.0.0:9229 main.js --host ${HOST} --port ${PORT} --dir ${PHOTO_DIR}
+    ports:
+      - ${PORT}:${PORT}
+      - 9229:9229
+    volumes:
+      # bind mount: код з диска видно в контейнері, nodemon бачить зміни без перезбирання образу
+      - .:/usr/src/app
+      # node_modules лишаються з образу, а не з диска
+      - /usr/src/app/node_modules
+      # фото — в іменованому томі, щоб не зникали після docker compose down
+      - photos:${PHOTO_DIR}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    restart: always
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./initdb.sql:/docker-entrypoint-initdb.d/init.sql
+    expose:
+      - 5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db-data:
+  photos:
