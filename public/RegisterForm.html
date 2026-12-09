@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="utf-8">
+  <title>Реєстрація речі</title>
+</head>
+
+<body>
+
+  <h2>Inventory Registration</h2>
+
+  <!-- Форма з файлом: метод POST і enctype multipart/form-data, інакше файл не дійде до сервера. -->
+  <form method="post" action="/inventory" enctype="multipart/form-data">
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name" required><br><br>
+    <label for="description">Description:</label><br>
+    <textarea id="description" name="description" rows="4" cols="50"></textarea><br><br>
+    <label for="photo">Photo:</label><br>
+    <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/gif,image/webp"><br><br>
+    <button type="submit">Register</button>
+  </form>
+
+  <p><a href="/SearchForm.html">Пошук речі</a></p>
+
+</body>
+
+</html>
